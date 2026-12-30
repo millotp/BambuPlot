@@ -1,0 +1,11 @@
+__pycache__/
+.ruff_cache/
+drawings/*.svg
+/node_modules/
+/.yarn/
+# From Monz's kit, whose licence does not allow sharing its files
+/stl/calibration_block.stl
+/stl/collet_9mm.stl
+/stl/faceplate.stl
+/stl/holder_flex.stl
+/stl/nut.stl
