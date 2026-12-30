@@ -24,7 +24,7 @@ export const PrintDetails = memo(function PrintDetails({plot}: {plot: Plot}) {
     </Disclosure>}
     <Disclosure framed title="How to print it" className="shrink-0">
       <ol className="list-decimal space-y-2 pl-5">
-        <li>In Bambu Studio, choose <b>Send</b> in the menu next to <b>Print plate</b>. Or copy the .gcode.3mf file to the SD card.</li>
+        <li>Open the .gcode.3mf file in Bambu Studio and choose <b>Send</b> in the menu next to <b>Print plate</b>. Or copy the file to the SD card.</li>
         <li>Hold the paper on the bed with a round 10 mm magnet on each corner, against both edges. Start the file on the printer’s screen, with <b>no pen in the holder</b>: homing pushes the nozzle onto the bed.</li>
         <li>Wait until the head stops low over the bed and plays three rising notes. The printer’s sound must be on.</li>
         <li>You have 30 seconds: put the block on the paper, rest the pen tip on it, tighten the nut, and <b>take the block away</b>.</li>

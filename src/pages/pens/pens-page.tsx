@@ -68,7 +68,8 @@ export function PensPage() {
         </Card>
       </div>
     </div>
-    <Note className="mt-6">BambuPlot is a free, fan-made tool, not affiliated with Bambu Lab.</Note>
+    <Note className="mt-6">Based on <a className="underline" href="https://github.com/Joep648/BambuPlot">BambuPlot by Joep648</a>, a free, fan-made tool,
+      not affiliated with Bambu Lab. The <a className="underline" href="https://github.com/millotp/BambuPlot">code of this version</a> is on GitHub.</Note>
   </>;
 }
 function addTest(layers: Item[]): void {

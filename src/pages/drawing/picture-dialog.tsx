@@ -2,7 +2,7 @@ import {Button, Checkbox, Dialog, Field, FileInput, messageOf, Notice, Segmented
 import {useEffect, useRef, useState} from 'react';
 import {context2d} from '../../lib/canvas.ts';
 import {cartoonLayers} from '../../shapes/cartoon.ts';
-import {cutOut, SignedOut} from '../../shapes/cutout.ts';
+import {cutOut, LOGIN, SignedOut} from '../../shapes/cutout.ts';
 import {makeItem, type Item} from '../../plot/items.ts';
 import {PEN_TIP_MM, PENS} from '../../plot/pens.ts';
 import {parseSVGText, type Svg} from '../../shapes/svg-parse.ts';
@@ -89,7 +89,7 @@ export function PictureDialog({open, onClose}: {open: boolean; onClose: () => vo
     try{ setCutout(await cutOut(source.photo)); }
     catch(err){
       // In its own tab, because leaving the page clears the sheet.
-      const action = err instanceof SignedOut ? {label:'Sign in', onClick:()=>{ window.open('/_gate/login'); }} : undefined;
+      const action = err instanceof SignedOut ? {label:'Sign in', onClick:()=>{ window.open(LOGIN); }} : undefined;
       toast.error(messageOf(err), {action}); setCut(false);
     }
     setWorking(null);

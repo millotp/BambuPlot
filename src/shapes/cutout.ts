@@ -4,6 +4,9 @@ import type {Picture} from './trace.ts';
 
 const MAX_PIXELS = 2_000_000; // the model sees 320 px, so a bigger upload gains nothing
 
+// The service only answers the pages of millot.app, so on this computer vite.config.ts relays to it
+const CUTOFF = import.meta.env.DEV ? '/cutoff/' : 'https://cutoff.millot.app/';
+export const LOGIN = import.meta.env.DEV ? '/_gate/login' : `${CUTOFF}_gate/login?to=${encodeURIComponent(location.origin+'/')}`;
 export class SignedOut extends Error {}
 
 export async function cutOut(img: Picture): Promise<HTMLCanvasElement> {
@@ -17,8 +20,8 @@ export async function cutOut(img: Picture): Promise<HTMLCanvasElement> {
   };
   const ctx = read(img), body = await new Promise<Blob | null>(done=>ctx.canvas.toBlob(done,'image/jpeg',0.92));
   let res: Response;
-  try{ res = await fetch('/cutoff/', {method:'POST', body}); }
-  catch{ throw new Error('The local server does not answer: is it still running?'); }
+  try{ res = await fetch(CUTOFF, {method:'POST', body, credentials:'include'}); }
+  catch{ throw new Error('The background service does not answer.'); }
   if(res.status===401) throw new SignedOut('Sign in to remove the background');
   if(!res.ok) throw new Error(res.status===503 ? 'The background service is busy: try again in a moment.' : `The background service answered HTTP ${res.status}.`);
   const matte = read(await createImageBitmap(await res.blob())).getImageData(0,0,w,h).data, picture = ctx.getImageData(0,0,w,h);

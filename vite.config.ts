@@ -40,6 +40,7 @@ const relay: ProxyOptions = {
 
 export default defineConfig({
   plugins:[bobine(), studio()],
+  build:{chunkSizeWarningLimit:1500},
   server:{
     host:'127.0.0.1', port:5300, strictPort:true,
     proxy:{'/_gate/':relay, '/cutoff/':{...relay, rewrite:path=>path.replace('/cutoff', '')}},

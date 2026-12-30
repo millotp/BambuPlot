@@ -23,6 +23,6 @@ depends = ["setup"]
 run = "yarn test"
 
 [tasks.check]
-description = "Everything to run before a push: types, tests, Ruff"
+description = "Everything to run before a push: types, tests, build, Ruff"
 depends = ["test"]
-run = ["yarn typecheck", "ruff check .", "ruff format --check ."]
+run = ["yarn typecheck", "yarn build", "ruff check .", "ruff format --check ."]
