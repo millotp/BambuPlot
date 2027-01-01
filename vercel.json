@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "installCommand": "scripts/vercel-install.sh",
+  "installCommand": "npx --yes @yarnpkg/cli-dist@4.19.0 install --immutable",
   "buildCommand": "node_modules/.bin/vite build",
   "outputDirectory": "dist",
   "headers": [

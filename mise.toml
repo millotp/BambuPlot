@@ -4,13 +4,10 @@ ruff = "0.17.8" # for the scripts in drawings/
 yarn = "4.19.0" # same as packageManager in package.json
 
 [tasks.setup]
-description = "Install the page's packages, and those of Bobine, linked from the millotdotapp folder next to this one"
-sources = ["package.json", "yarn.lock", "../millotdotapp/bobine/yarn.lock"]
-outputs = ["node_modules/.yarn-state.yml", "../millotdotapp/bobine/node_modules/.yarn-state.yml"]
-run = [
-  "cd ../millotdotapp/bobine && yarn install --immutable && touch node_modules/.yarn-state.yml",
-  "yarn install --immutable && touch node_modules/.yarn-state.yml",
-]
+description = "Install the page's packages"
+sources = ["package.json", "yarn.lock"]
+outputs = ["node_modules/.yarn-state.yml"]
+run = "yarn install --immutable && touch node_modules/.yarn-state.yml"
 
 [tasks.dev]
 description = "Serve the page on http://127.0.0.1:5300, updated live as the code changes"

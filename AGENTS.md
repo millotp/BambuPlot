@@ -14,8 +14,8 @@ in the same change as the code.
   each pen change and motors off at the end are fixed in the code. Do not add settings or other printers.
 - **No arcs** (G2, G3), no plain G28 (it warms the nozzle), and no pause before the first pen: a pause may park the
   head.
-- **Bobine** is the design system, in `../millotdotapp/bobine`. Use its components and follow its `AGENTS.md`; do not
-  edit it from here.
+- **Bobine** is the design system, `@millotp/bobine` on npm. Use its components and follow the `AGENTS.md` of the package;
+  do not edit it from here.
 - Do not commit the kit's five parts in `stl/` (see Printed parts), nor the generated `drawings/*.svg`.
 
 ## Commands
@@ -88,9 +88,7 @@ sites. Only requests from the page itself are accepted.
 ### The hosted page
 
 Vercel builds every push to `main` for <https://bambuplot.millot.app>, as `vercel.json` says.
-`scripts/vercel-install.sh` clones the private `millotdotapp` for Bobine, with the project's `MILLOTDOTAPP_TOKEN`, a
-GitHub token that can only read it. The token is set for production only, because this repository is public: builds of
-other branches and pull requests fail. The hosted page has no server of its own: it calls `cutoff.millot.app` directly,
+The hosted page has no server of its own: it calls `cutoff.millot.app` directly,
 and offers the download instead of **Open in Bambu Studio** (`import.meta.env.DEV` decides). A new outside address must
 be added to the Content-Security-Policy in `vercel.json`, which the local server does not send.
 
