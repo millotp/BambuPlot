@@ -1,0 +1,11 @@
+[Unit]
+Description=Files for Bambu Studio (bambuplot-api.millot.app)
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/node %h/BambuPlot/server/server.ts
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

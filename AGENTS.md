@@ -39,8 +39,9 @@ address.
 | `src/components/`, `src/hooks/`, `src/lib/` | What several folders share |
 | `src/shapes/` | What makes lines: text, shapes, fills, SVG, photo tracing, 3D models and the test drawings |
 | `src/plot/` | The drawing's layers, the pens, the pen's route and the G-code |
-| `tests/` | Tests of the pens' route, lettering, pen mixing, times, magnets and heating |
-| `vite.config.ts` | The local server: the page, the file for Bambu Studio, and the relay to `cutoff.millot.app` |
+| `server/` | The server that passes a file to Bambu Studio, and its systemd unit on the Raspberry Pi |
+| `tests/` | Tests of the pens' route, lettering, pen mixing, times, magnets, heating and the server |
+| `vite.config.ts` | The local server: the page, the code of `server/`, and the relay to `cutoff.millot.app` |
 | `drawings/generate.py`, `drawings/lib/` | The scripts that make the drawing sheets |
 
 Coordinates on the sheet are in mm: x as on the bed, y downwards from the back of the bed. The G-code holds nozzle
@@ -81,16 +82,24 @@ moves the printer makes by itself, when it homes or parks for a pause.
 
 ### The local server
 
-`vite.config.ts` also keeps the last files for **Open in Bambu Studio** in memory, where Studio downloads them, and
-relays `/cutoff/` and `/_gate/` to `cutoff.millot.app`, which removes backgrounds behind the login of the millot.app
-sites. Only requests from the page itself are accepted.
+`vite.config.ts` runs the code of `server/` at `/studio`, without a login, and relays `/cutoff/` and `/_gate/` to
+`cutoff.millot.app`, which removes backgrounds behind the login of the millot.app sites. Only requests from the page
+itself are accepted.
+
+### Open in Bambu Studio
+
+Studio downloads the file itself, from the address in a `bambustudio://` link. The page sends it to `server/server.ts`,
+which keeps the last 4 files, of 50 MB at most, in memory for 10 minutes. The hosted page uses
+`https://bambuplot-api.millot.app`, on the Raspberry Pi, port 5310. Sending needs the login; downloading does not,
+because Studio has no session, so the address has a random part. Caddy's rules for it are in
+`../millotdotapp/gate/sites/bambuplot-api.caddy`. The server has no dependencies: GitHub tests it, then the Pi installs
+it, and neither can count on the private `millotdotapp` packages.
 
 ### The hosted page
 
 Vercel builds every push to `main` for <https://bambuplot.millot.app>, as `vercel.json` says.
-The hosted page has no server of its own: it calls `cutoff.millot.app` directly,
-and offers the download instead of **Open in Bambu Studio** (`import.meta.env.DEV` decides). A new outside address must
-be added to the Content-Security-Policy in `vercel.json`, which the local server does not send.
+The hosted page calls `cutoff.millot.app` and `bambuplot-api.millot.app` directly
+(`import.meta.env.DEV` decides). A new outside address must be added to the Content-Security-Policy in `vercel.json`, which the local server does not send.
 
 The page needs internet access: it loads Potrace and the fonts for filled text from the web.
 

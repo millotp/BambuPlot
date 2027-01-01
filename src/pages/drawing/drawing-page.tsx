@@ -14,13 +14,13 @@ import {PenDot} from '../../components/pen-dot.tsx';
 import {PictureDialog} from './picture-dialog.tsx';
 import {Player, usePlayback} from './player.tsx';
 import {minutes, PrintDetails} from './print-details.tsx';
-import {fileName, openInStudio, studioFile} from './print-file.ts';
+import {fileName, openInStudio, STUDIO_LOGIN, studioFile} from './print-file.ts';
+import {SignedOut} from '../../shapes/cutout.ts';
 import {ShapeDialog} from './shape-dialog.tsx';
 import {SheetCanvas} from './sheet-canvas.tsx';
 import {TextDialog} from './text-dialog.tsx';
 import {useStore} from '../../hooks/use-store.ts';
 
-const HAS_SERVER = import.meta.env.DEV; // Studio can only fetch the file from the local server
 const WRITE_AFTER = 300; // ms without a change before the G-code is written
 const HANDLE_REACH = 10; // px round a handle that still grab it
 const PEN_PICTURES = [{label:'Stabilo point 88', pictures:PEN_NAMES.map(name=>
@@ -89,7 +89,11 @@ export function DrawingPage() {
 
   const run = async (what: 'studio' | '3mf', action: () => Promise<void>)=>{
     setBusy(what);
-    try{ await action(); }catch(err){ toast.error(messageOf(err)); }
+    try{ await action(); }
+    catch(err){
+      // In its own tab, because leaving the page clears the sheet.
+      toast.error(messageOf(err), {action:err instanceof SignedOut ? {label:'Sign in', onClick:()=>{ window.open(STUDIO_LOGIN); }} : undefined});
+    }
     setBusy(null);
   };
   const clear = async ()=>{
@@ -102,11 +106,11 @@ export function DrawingPage() {
         : 'A4 paper cut to 256 mm, its lower edge on the front of the bed.'}
       actions={<>
         <Button icon={Trash2} disabled={!items.length} onClick={clear}>Clear</Button>
-        <Menu trigger={<Button variant={HAS_SERVER ? undefined : 'primary'} icon={Download} loading={busy==='3mf'} disabled={!fresh}>Download</Button>} groups={[[
+        <Menu trigger={<Button icon={Download} loading={busy==='3mf'} disabled={!fresh}>Download</Button>} groups={[[
           {label:'.gcode.3mf', onSelect:()=>run('3mf', async ()=>download(fileName()+'.gcode.3mf', await studioFile(plot!)))},
           {label:'.gcode', onSelect:()=>download(fileName()+'.gcode', new Blob([plot!.text], {type:'text/plain'}))},
         ]]}/>
-        {HAS_SERVER && <Button variant="primary" icon={ExternalLink} loading={busy==='studio'} disabled={!fresh} onClick={()=>run('studio', ()=>openInStudio(plot!))}>Open in Bambu Studio</Button>}
+        <Button variant="primary" icon={ExternalLink} loading={busy==='studio'} disabled={!fresh} onClick={()=>run('studio', ()=>openInStudio(plot!))}>Open in Bambu Studio</Button>
       </>}/>
     <div className="flex min-h-0 flex-1 flex-col gap-4 desktop:flex-row desktop:gap-6 phone:flex-none">
       <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 phone:flex-none">

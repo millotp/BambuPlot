@@ -1,0 +1,25 @@
+# The Pi installs the commit refs/deploy/live points at (millotdotapp/deploy). This repository is public, so it cannot use
+# the shared workflow or the packages of millotdotapp, which is private: only the server, which needs neither, is tested.
+name: deploy
+on:
+  push:
+    branches: [main]
+    paths: ["server/**", "tests/server.test.ts", "mise.toml", ".github/**"]
+  workflow_dispatch:
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
+        with:
+          install_args: node
+      - run: node --test tests/server.test.ts
+      - name: Let the Pi install it
+        run: git push origin "+HEAD:refs/deploy/live"

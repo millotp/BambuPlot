@@ -23,3 +23,20 @@ run = "yarn test"
 description = "Everything to run before a push: types, tests, build, Ruff"
 depends = ["test"]
 run = ["yarn typecheck", "yarn build", "ruff check .", "ruff format --check ."]
+
+[tasks.deploy]
+description = "Put the pushed server on the Pi by hand; a push to main does it by itself"
+raw = true
+run = "../millotdotapp/deploy/by-hand.sh pi:update"
+
+[tasks."pi:update"]
+description = "On the Pi: install or restart the server, without a password (the automatic deploys call it)"
+run = """
+#!/usr/bin/env bash
+set -euo pipefail
+systemctl --user link "$PWD/server/bambuplot-api.service"
+systemctl --user daemon-reload
+systemctl --user enable bambuplot-api.service
+systemctl --user restart bambuplot-api.service
+curl -fsS --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:5310/api/health
+"""

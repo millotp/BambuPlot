@@ -6,6 +6,7 @@ import {buildGcode3mf} from '../../plot/gcode3mf.ts';
 import {SHEET} from '../../lib/geometry.ts';
 import {paintInk, paintSheet} from './paint.ts';
 import {PENS, type PenName} from '../../plot/pens.ts';
+import {SignedOut} from '../../shapes/cutout.ts';
 
 export function fileName(): string {
   const labels = [...new Set(drawing.get().items.filter(i=>i.visible).map(i=>i.label.replace(/^[^:]+:\s*/,'')))];
@@ -16,14 +17,19 @@ export async function studioFile(plot: Plot): Promise<Blob> {
   const zip = await buildGcode3mf(plot, await toPng(picture), await toPng(shrunk(picture, 128)));
   return zip.generateAsync({type:'blob', compression:'DEFLATE'});
 }
+// The server (server/server.ts) that holds the file while Studio downloads it: on this computer, Vite's own
+const API = import.meta.env.DEV ? `${location.origin}/studio` : 'https://bambuplot-api.millot.app';
+export const STUDIO_LOGIN = `${API}/_gate/login?to=${encodeURIComponent(location.origin+'/')}`;
+
 // Like MakerWorld: a bambustudio:// link tells Studio which address to download the file from.
 export async function openInStudio(plot: Plot): Promise<void> {
-  const url = `${location.origin}/studio/${fileName().replace(/[^\w.-]/g,'_')}.gcode.3mf`, body = await studioFile(plot);
+  const name = `${fileName().replace(/[^\w.-]/g,'_')}.gcode.3mf`, body = await studioFile(plot);
   let res: Response;
-  try{ res = await fetch(url, {method:'POST', body}); }
-  catch(cause){ throw new Error('The local server does not answer: is it still running?', {cause}); }
+  try{ res = await fetch(`${API}/${name}`, {method:'POST', body, credentials:'include'}); }
+  catch(cause){ throw new Error('The server that passes the file to Bambu Studio does not answer. Download the file instead.', {cause}); }
+  if(res.status===401) throw new SignedOut('Sign in to open the file in Bambu Studio');
   if(!res.ok) throw new Error((await res.text()).trim());
-  location.href = 'bambustudio://open?file='+encodeURIComponent(url);
+  location.href = 'bambustudio://open?file='+encodeURIComponent(API+await res.text());
 }
 
 const toPng = (c: HTMLCanvasElement) => new Promise<Blob>((done,fail)=>

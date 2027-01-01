@@ -13,8 +13,8 @@ drawing to the printer with Bambu Studio.
 
 ## Start
 
-Use it at <https://bambuplot.millot.app>, or run it on your computer, which adds **Open in Bambu Studio**. Running it
-needs [mise](https://mise.jdx.dev).
+Use it at <https://bambuplot.millot.app>, where **Open in Bambu Studio** and removing backgrounds need a login, or run it
+on your computer. That needs [mise](https://mise.jdx.dev).
 
 ```sh
 mise run dev
