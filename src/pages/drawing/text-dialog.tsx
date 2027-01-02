@@ -19,21 +19,18 @@ export function TextDialog({open, onClose}: {open: boolean; onClose: () => void}
   const [spacing, setSpacing] = useState({line:1.2, handwriting:1.4}), [lineHeight, setLineHeight] = useState(9), [randomness, setRandomness] = useState(1);
   const [family, setFamily] = useState(FONTS[0].value), [bold, setBold] = useState(false), [italic, setItalic] = useState(false);
   const [fill, setFill] = useState(FIRST_FILL);
-  const [busy, setBusy] = useState(false);
   const glyphs = useStore(handwriting), drawn = Object.keys(glyphs).length;
 
   const add = async ()=>{
-    setBusy(true);
     try{
       addLayers([style==='line' ? buildStrokeText(text, spacing.line, lineHeight)
         : style==='handwriting' ? buildHandwrittenText(text, spacing.handwriting, lineHeight, glyphs, randomness)
         : await buildFilledText(text, {family, bold, italic}, fill)]);
       onClose();
     } catch(err){ toast.error(messageOf(err)); }
-    setBusy(false);
   };
   return <Dialog open={open} onClose={onClose} title="Add text" placement="side"
-    footer={<Button variant="primary" loading={busy} disabled={!text.trim()} onClick={add}>Add to the sheet</Button>}>
+    footer={<Button variant="primary" disabled={!text.trim()} onClick={add}>Add to the sheet</Button>}>
     <div className="flex flex-col gap-5">
       <Field label="Text"><Textarea value={text} onChange={e=>setText(e.target.value)}/></Field>
       <Segmented label="Style" className="w-full" value={style} onChange={setStyle}

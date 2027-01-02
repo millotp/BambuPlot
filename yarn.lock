@@ -181,9 +181,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@millotp/bobine@npm:0.1.1":
-  version: 0.1.1
-  resolution: "@millotp/bobine@npm:0.1.1"
+"@millotp/bobine@npm:0.2.0":
+  version: 0.2.0
+  resolution: "@millotp/bobine@npm:0.2.0"
   dependencies:
     "@base-ui/react": "npm:1.10.0"
     "@fontsource-variable/atkinson-hyperlegible-mono": "npm:6.0.0"
@@ -198,7 +198,7 @@ __metadata:
     react: ^19.3.1
     react-dom: ^19.3.1
     vite: ^8.0.0
-  checksum: 10c0/0c589b162a50e95a647a6c9bb833cec6243c7f9ca3ed126aa6879a9d26622e82b49fe99df7edbc8c2700549eb1cd5f5456866d0148bfde62af487efe12f45fa9
+  checksum: 10c0/e406ea86522e095925316b5e3299861a56f566702473f7271ac290bcd95dca9f7025f497ad3fb4f0584f59af3bb0599cfcf8f2c6ba922352ae922f5917e8e97e
   languageName: node
   linkType: hard
 
@@ -728,7 +728,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "bambuplot@workspace:."
   dependencies:
-    "@millotp/bobine": "npm:0.1.1"
+    "@millotp/bobine": "npm:0.2.0"
     "@types/node": "npm:26.6.12"
     "@types/react": "npm:19.3.4"
     "@types/react-dom": "npm:19.3.0"

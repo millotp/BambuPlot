@@ -1,4 +1,4 @@
-import {Button, Checkbox, Dialog, FileInput, KeyValues, messageOf, Segmented, toast} from '@millotp/bobine';
+import {Button, Checkbox, Dialog, FileInput, formatNumber, KeyValues, messageOf, Segmented, toast} from '@millotp/bobine';
 import {useEffect, useRef, useState, type KeyboardEvent} from 'react';
 import {build3MFHatchItem, build3MFOutlineItem, load3MFFile, preview3MF, view3MF, type Mesh} from '../../shapes/model3mf.ts';
 import {addLayers} from '../../plot/drawing.ts';
@@ -59,7 +59,7 @@ export function ModelDialog({open, onClose}: {open: boolean; onClose: () => void
           </div>
         </div>
         <KeyValues dense rows={[
-          ['Triangles', model.mesh.triangles.length.toLocaleString()],
+          ['Triangles', formatNumber(model.mesh.triangles.length)],
           ['Size in this view', flat ? 'Flat, seen from its edge: turn it' : `${view.modelW.toFixed(1)} × ${view.modelH.toFixed(1)} mm`, flat && 'warn'],
         ]}/>
         <Segmented label="Style" className="w-full" value={style} onChange={setStyle} options={[{value:'edges', label:'Edges'}, {value:'filled', label:'Filled outline'}]}/>

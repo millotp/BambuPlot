@@ -1,4 +1,4 @@
-import {Button, Card, confirm, download, Empty, Field, IconButton, List, ListRow, Menu, messageOf, Notice, PageHeader, PicturePicker, toast, useShortcuts} from '@millotp/bobine';
+import {Button, Card, confirm, download, Empty, Field, formatNumber, IconButton, List, ListRow, Menu, messageOf, Notice, PageHeader, PicturePicker, plural, toast, useShortcuts} from '@millotp/bobine';
 import {Box, Copy, Download, ExternalLink, Eye, EyeOff, Image, Layers, Pencil, Shapes, Trash2, Type} from 'lucide-react';
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {drawing, duplicateItem, placeItem, refillItem, removeItem, select, setItems, setPlot, updateItem} from '../../plot/drawing.ts';
@@ -78,7 +78,7 @@ export function DrawingPage() {
     const timer = setTimeout(()=>{
       const outside = findOutside(items);
       if(outside){
-        setProblem({items, text:`${outside.count.toLocaleString()} points of “${outside.label}” are off the paper or out of the pen’s reach, by up to ${outside.worst.toFixed(1)} mm. Move it or make it smaller.`});
+        setProblem({items, text:`${formatNumber(outside.count)} points of “${outside.label}” are off the paper or out of the pen’s reach, by up to ${outside.worst.toFixed(1)} mm. Move it or make it smaller.`});
         return;
       }
       try{ setPlot(generateGCode(items, lightestFirst(items.filter(i=>i.visible).map(i=>i.pen)))); }
@@ -102,7 +102,7 @@ export function DrawingPage() {
   return <div className="flex min-h-0 flex-1 flex-col px-4 pt-4 pb-4 desktop:px-6 phone:overflow-y-auto">
     <PageHeader title="Drawing"
       description={sketching ? 'Draw one line on the sheet.'
-        : plot ? `${plot.strokeCount.toLocaleString()} ${plot.strokeCount===1 ? 'stroke' : 'strokes'}, ${(plot.totalLen/1000).toFixed(2)} m of ink, about ${minutes(plot.done)} min. Start it with no pen in the holder.`
+        : plot ? `${plural(plot.strokeCount, 'stroke')}, ${(plot.totalLen/1000).toFixed(2)} m of ink, about ${minutes(plot.done)} min. Start it with no pen in the holder.`
         : 'A4 paper cut to 256 mm, its lower edge on the front of the bed.'}
       actions={<>
         <Button icon={Trash2} disabled={!items.length} onClick={clear}>Clear</Button>

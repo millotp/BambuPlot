@@ -1,4 +1,4 @@
-import {Button, Card, download, Field, FileButton, messageOf, Note, NumberInput, PageHeader, Table, Td, Th, toast, Tr} from '@millotp/bobine';
+import {Button, Card, download, Field, FileButton, messageOf, Note, NumberInput, PageHeader, Table, Td, TextLink, Th, toast, Tr} from '@millotp/bobine';
 import {Download, Plus, Upload} from 'lucide-react';
 import type {ReactNode} from 'react';
 import {readHandwriting} from '../../shapes/font.ts';
@@ -68,8 +68,8 @@ export function PensPage() {
         </Card>
       </div>
     </div>
-    <Note className="mt-6">Based on <a className="underline" href="https://github.com/Joep648/BambuPlot">BambuPlot by Joep648</a>, a free, fan-made tool,
-      not affiliated with Bambu Lab. The <a className="underline" href="https://github.com/millotp/BambuPlot">code of this version</a> is on GitHub.</Note>
+    <Note className="mt-6">Based on <TextLink href="https://github.com/Joep648/BambuPlot">BambuPlot by Joep648</TextLink>, a free, fan-made tool,
+      not affiliated with Bambu Lab. The <TextLink href="https://github.com/millotp/BambuPlot">code of this version</TextLink> is on GitHub.</Note>
   </>;
 }
 function addTest(layers: Item[]): void {

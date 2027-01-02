@@ -1,6 +1,6 @@
+import {readStored, writeStored} from '@millotp/bobine';
 import {outdatePlot} from '../../plot/drawing.ts';
 import {PEN_NAMES, penSettings, type PenSettings, type Shift} from '../../plot/pens.ts';
-import {readSaved, save} from '../../lib/saved.ts';
 
 const KEY = 'bambuplot.prefs.v1';
 export const MAX_SHIFT = 5; // mm: more is a typing error
@@ -11,7 +11,7 @@ const NUMBERS = Object.keys(LOWEST) as (keyof typeof LOWEST)[];
 
 export function setPenSettings(next: PenSettings): void {
   penSettings.set(next);
-  save(KEY, {pen:next});
+  writeStored(KEY, {pen:next});
   outdatePlot();
 }
 // The settings with those that this browser or a profile file kept. Those from before version 15 can hold heights that
@@ -32,5 +32,5 @@ export function readPenSettings(saved: Partial<PenSettings> | null | undefined):
   return next;
 }
 const {shifts:MEASURED, joinGap:JOIN_GAP} = penSettings.get();
-const kept = readPenSettings((readSaved(KEY) as {pen?: Partial<PenSettings>} | null)?.pen);
+const kept = readPenSettings(readStored<{pen?: Partial<PenSettings>} | null>(KEY, null)?.pen);
 if(kept) penSettings.set(kept);
